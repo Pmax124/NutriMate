@@ -19,8 +19,12 @@ import 'package:firebase_core/firebase_core.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 🔥 Khởi tạo Firebase
-  await Firebase.initializeApp();
+  // 🔥 Khởi tạo Firebase (lỗi thì vẫn chạy tiếp)
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    print('Chưa cấu hình Firebase: $e');
+  }
 
   // Load .env file (không bắt buộc, app vẫn chạy demo nếu không có)
   try {

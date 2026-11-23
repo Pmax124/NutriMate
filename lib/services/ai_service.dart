@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../models/food_item.dart';
 import '../models/user_profile.dart';
+import 'tinhnang_hai_gemini.dart';
 
 class AIService {
   // Lấy API key từ file .env
@@ -79,8 +80,14 @@ class AIService {
     }
   }
 
-  /// 💬 Chat với AI dinh dưỡng
+  /// 💬 Chat với AI dinh dưỡng (ưu tiên Gemini, không có key thì chạy Demo)
   static Future<String> chat(String message, UserProfile? profile) async {
+    // Có GEMINI_API_KEY → dùng Gemini
+    if (GeminiClient.hasKey) {
+      return await GeminiClient.chat(message, profile);
+    }
+
+    // Không có key nào → chế độ Demo
     if (_apiKey.isEmpty || _apiKey == 'YOUR_OPENAI_API_KEY_HERE') {
       return '''🤖 (Chế độ Demo)
 
@@ -92,9 +99,10 @@ Bạn hỏi: "$message"
 • Ngủ đủ 7-8 tiếng
 • Ăn nhiều rau xanh
 
-Để dùng AI thật, hãy thêm OpenAI API key vào file .env''';
+Để dùng AI thật, hãy thêm GEMINI_API_KEY vào file .env''';
     }
 
+    // Có OPENAI_API_KEY → giữ nguyên cách cũ
     try {
       final response = await http.post(
         Uri.parse('https://api.openai.com/v1/chat/completions'),
@@ -128,6 +136,9 @@ Bạn hỏi: "$message"
 
   /// 📅 Gợi ý thực đơn
   static Future<String> suggestMealPlan(UserProfile? profile) async {
+    if (GeminiClient.hasKey) {
+      return await GeminiClient.suggestMealPlan(profile);
+    }
     return await chat('Gợi ý thực đơn 1 ngày phù hợp với mục tiêu của tôi', profile);
   }
 }
