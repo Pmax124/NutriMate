@@ -11,27 +11,24 @@ import 'screens/scan_food_screen.dart';
 import 'screens/chat_ai_screen.dart';
 import 'screens/meal_plan_screen.dart';
 import 'screens/weight_tracker_screen.dart';
-<<<<<<< HEAD
 import 'screens/tinhnang_hai_tao_lich_trinh.dart';
-=======
 import 'providers/plan_provider.dart';
 import 'screens/create_plan_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
->>>>>>> upstream/main
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-   // 🔥 Khởi tạo Firebase
+  // 🔥 Khởi tạo Firebase
   await Firebase.initializeApp();
-  
+
   // Load .env file (không bắt buộc, app vẫn chạy demo nếu không có)
   try {
     await dotenv.load(fileName: ".env");
   } catch (e) {
     print('Không tìm thấy file .env, chạy ở chế độ demo');
   }
-  
+
   runApp(NutriMateApp());
 }
 
@@ -44,7 +41,7 @@ class NutriMateApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => UserProvider()..loadProfile()),
         ChangeNotifierProvider(create: (_) => FoodProvider()),
-         ChangeNotifierProvider(create: (_) => PlanProvider()),
+        ChangeNotifierProvider(create: (_) => PlanProvider()),
       ],
       child: MaterialApp(
         title: 'NutriMate',
@@ -63,11 +60,8 @@ class NutriMateApp extends StatelessWidget {
           '/chatAI': (context) => ChatAIScreen(),
           '/mealPlan': (context) => MealPlanScreen(),
           '/weightTracker': (context) => WeightTrackerScreen(),
-<<<<<<< HEAD
           '/schedule': (context) => TaoLichTrinhScreen(), // Lịch trình (Hai)
-=======
           '/createPlan': (context) => CreatePlanScreen(),
->>>>>>> upstream/main
         },
       ),
     );
